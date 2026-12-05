@@ -1,0 +1,27 @@
+NAILS APRESENTAÇÃO — PROTÓTIPO COMERCIAL
+========================================
+
+COMO EXECUTAR NO VISUAL STUDIO CODE
+1. Extraia o arquivo ZIP.
+2. Abra o Visual Studio Code.
+3. Clique em Arquivo > Abrir Pasta e selecione a pasta NAILS-APRESENTACAO.
+4. Abra o arquivo index.html.
+5. Clique com o botão direito e escolha "Open with Live Server".
+   Se não tiver a extensão, instale "Live Server" no menu Extensões.
+   Também é possível abrir o index.html diretamente no navegador.
+
+COMO PUBLICAR E GERAR UM LINK PARA ENVIAR ÀS CLIENTES
+Opção simples: Netlify
+1. Acesse https://app.netlify.com/drop
+2. Extraia o ZIP no computador.
+3. Arraste a pasta NAILS-APRESENTACAO (ou a pasta extraída) para a área indicada.
+4. Aguarde a publicação. O Netlify fornecerá um endereço público.
+5. Copie esse endereço e envie para as manicures.
+
+IMPORTANTE
+- Este projeto é um protótipo de apresentação com dados fictícios.
+- Cadastros e alterações funcionam durante a sessão, mas não são gravados em banco de dados.
+- O WhatsApp está em modo de simulação: nenhuma mensagem real é enviada.
+- Para uso comercial real, será necessário implementar autenticação, banco de dados,
+  regras de segurança e integração oficial com a WhatsApp Business Cloud API.
+- Não insira dados reais de clientes neste protótipo.

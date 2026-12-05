@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nails Apresentação — demonstração de sistema de gestão para manicure.">
+  <title>Nails Apresentação | Gestão de beleza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">✿</div>
+        <div><strong>nails</strong><span>APRESENTAÇÃO</span></div>
+      </div>
+      <div class="profile-mini">
+        <div class="avatar">NA</div>
+        <div><b>Studio Nails</b><small>Espaço de beleza</small></div>
+        <span class="online-dot"></span>
+      </div>
+      <nav class="main-nav" aria-label="Menu principal">
+        <p class="nav-caption">MENU PRINCIPAL</p>
+        <button class="nav-link active" data-page="dashboard"><span>⌂</span> Visão geral</button>
+        <button class="nav-link" data-page="agenda"><span>▦</span> Agenda <i class="nav-count">4</i></button>
+        <button class="nav-link" data-page="clientes"><span>♡</span> Clientes</button>
+        <button class="nav-link" data-page="servicos"><span>✧</span> Serviços</button>
+        <p class="nav-caption nav-caption-space">GESTÃO</p>
+        <button class="nav-link" data-page="relatorios"><span>▤</span> Relatórios</button>
+        <button class="nav-link" data-page="whatsapp"><span>◉</span> WhatsApp</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✿</div><b>Seu negócio, mais leve.</b><p>Organize seus horários e cuide de cada detalhe.</p></div>
+        <div class="sidebar-foot">Nails Apresentação <span>•</span> Demo 1.0</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumb"><span>Início</span><b>/</b><strong id="pageCrumb">Visão geral</strong></div>
+        <div class="top-actions">
+          <span class="demo-pill"><i></i> MODO DEMONSTRAÇÃO</span>
+          <button class="icon-button" title="Notificações">♧<em></em></button>
+          <div class="top-avatar">NA</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row">
+          <div><p class="eyebrow">SÁBADO, 05 DE DEZEMBRO DE 2026</p><h1>Olá, seja bem-vinda! <span>♡</span></h1><p class="subheading">Aqui está um resumo carinhoso do seu espaço hoje.</p></div>
+          <button class="btn btn-primary" data-open-modal="appointmentModal">＋ Novo agendamento</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card blush"><div class="stat-top"><span>Atendimentos hoje</span><span class="stat-icon">✿</span></div><strong id="statToday">08</strong><small><b>+2</b> em relação à semana passada</small><div class="stat-decoration">✧</div></article>
+          <article class="stat-card lilac"><div class="stat-top"><span>Clientes cadastradas</span><span class="stat-icon">♡</span></div><strong id="statClients">124</strong><small><b>+12</b> novas este mês</small><div class="stat-decoration">♡</div></article>
+          <article class="stat-card cream"><div class="stat-top"><span>Faturamento do mês</span><span class="stat-icon">R$</span></div><strong id="statRevenue">R$ 2.840</strong><small><b>+8,5%</b> em relação ao mês passado</small><div class="stat-decoration">✧</div></article>
+          <article class="stat-card mint"><div class="stat-top"><span>Próximos horários</span><span class="stat-icon">◷</span></div><strong id="statUpcoming">12</strong><small>Agendamentos futuros</small><div class="stat-decoration">✿</div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel home-calendar-panel">
+            <div class="calendar-toolbar"><div><p class="eyebrow">ORGANIZAÇÃO</p><h2>Agenda em calendário <span>♡</span></h2><p class="muted">Visualize seus horários e compromissos do mês.</p></div><div class="calendar-controls"><button class="btn btn-light" id="homePrevMonth">‹</button><button class="btn btn-light" id="homeTodayMonth">Hoje</button><button class="btn btn-light" id="homeNextMonth">›</button><button class="text-button" data-goto="agenda">Agenda completa →</button></div></div>
+            <div id="homeCalendarGrid" class="calendar-grid home-calendar-grid"></div>
+            <div class="calendar-legend"><span><i class="status-dot booked"></i> Agendado</span><span><i class="status-dot done"></i> Concluído</span><span><i class="status-dot canceled"></i> Cancelado</span></div>
+          </article>
+          <article class="panel service-panel">
+            <div class="panel-heading"><div><p class="eyebrow">SEUS SERVIÇOS</p><h2>Mais procurados</h2></div><span class="soft-icon">✧</span></div>
+            <div class="service-chart" id="serviceChart"></div>
+            <div class="chart-note"><span class="dot pink-dot"></span> Serviços realizados no mês</div>
+          </article>
+          <article class="panel tip-panel">
+            <div class="tip-art">🌷</div><p class="eyebrow">UM LEMBRETE ESPECIAL</p><h2>Pequenos cuidados, grandes resultados.</h2><p>Um atendimento organizado deixa mais tempo para fazer o que você ama: cuidar das suas clientes.</p><button class="text-button" data-goto="relatorios">Acompanhar resultados →</button>
+          </article>
+          <article class="panel mini-panel">
+            <div class="panel-heading"><div><p class="eyebrow">RESUMO</p><h2>Status dos horários</h2></div></div>
+            <div class="status-summary"><div><span class="status-dot booked"></span><span>Agendados</span><b>08</b></div><div><span class="status-dot done"></span><span>Concluídos</span><b>05</b></div><div><span class="status-dot canceled"></span><span>Cancelados</span><b>01</b></div></div>
+            <div class="progress-track"><span></span></div><small class="muted">Bom trabalho! Sua agenda está caminhando bem. ✨</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-agenda">
+        <div class="page-heading"><div><p class="eyebrow">SEU TEMPO BEM CUIDADO</p><h1>Minha agenda <span>♡</span></h1><p class="subheading">Visualize e organize os horários do seu espaço.</p></div><button class="btn btn-primary" data-open-modal="appointmentModal">＋ Novo agendamento</button></div>
+        <div class="panel calendar-panel">
+          <div class="calendar-toolbar"><div><h2 id="calendarTitle">Dezembro 2026</h2><p class="muted">Seus compromissos em um só lugar.</p></div><div class="calendar-controls"><button class="btn btn-light" id="prevMonth">‹</button><button class="btn btn-light" id="todayMonth">Hoje</button><button class="btn btn-light" id="nextMonth">›</button><select id="calendarView"><option value="month">Mês</option><option value="list">Lista</option></select></div></div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+          <div class="calendar-legend"><span><i class="status-dot booked"></i> Agendado</span><span><i class="status-dot done"></i> Concluído</span><span><i class="status-dot canceled"></i> Cancelado</span></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-clientes">
+        <div class="page-heading"><div><p class="eyebrow">RELACIONAMENTO</p><h1>Minhas clientes <span>♡</span></h1><p class="subheading">Cada cliente tem uma história. Cuide de cada detalhe.</p></div><button class="btn btn-primary" data-open-modal="clientModal">＋ Cadastrar cliente</button></div>
+        <div class="panel">
+          <div class="table-toolbar"><div class="search-box">⌕ <input id="clientSearch" placeholder="Buscar cliente pelo nome ou telefone..."></div><span class="muted" id="clientCount">6 clientes demonstrativas</span></div>
+          <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>WHATSAPP</th><th>ÚLTIMO ATENDIMENTO</th><th>ATENDIMENTOS</th><th>AÇÃO</th></tr></thead><tbody id="clientsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-servicos">
+        <div class="page-heading"><div><p class="eyebrow">CARDÁPIO DE CUIDADOS</p><h1>Meus serviços <span>✧</span></h1><p class="subheading">Organize os serviços oferecidos no seu espaço.</p></div><button class="btn btn-primary" data-open-modal="serviceModal">＋ Novo serviço</button></div>
+        <div class="service-cards" id="serviceCards"></div>
+      </section>
+
+      <section class="page" id="page-relatorios">
+        <div class="page-heading"><div><p class="eyebrow">SEU NEGÓCIO EM NÚMEROS</p><h1>Relatórios <span>♡</span></h1><p class="subheading">Acompanhe seus resultados com praticidade.</p></div><div class="export-actions"><button class="btn btn-light" id="exportCsv">⇩ Excel / CSV</button><button class="btn btn-primary" id="printReport">⇩ Salvar PDF</button></div></div>
+        <div class="panel filters-panel"><div class="filter-title"><b>♡ Personalize seu relatório</b><button class="text-button" id="clearFilters">Limpar filtros</button></div><div class="filters-grid"><label>Data inicial<input type="date" id="filterStart"></label><label>Data final<input type="date" id="filterEnd"></label><label>Cliente<select id="filterClient"><option value="">Todas as clientes</option></select></label><label>Atendimento<select id="filterService"><option value="">Todos os serviços</option><option>Manutenção</option><option>Aplicação</option><option>Manicure normal</option></select></label></div><button class="btn btn-primary filter-submit" id="applyFilters">Aplicar filtros</button></div>
+        <div class="stats-grid report-stats"><article class="stat-card blush"><div class="stat-top"><span>Atendimentos encontrados</span><span class="stat-icon">✿</span></div><strong id="reportTotal">18</strong><small>Conforme os filtros selecionados</small></article><article class="stat-card cream"><div class="stat-top"><span>Valor dos concluídos</span><span class="stat-icon">R$</span></div><strong id="reportRevenue">R$ 1.260</strong><small>Somente atendimentos concluídos</small></article><article class="stat-card lilac"><div class="stat-top"><span>Clientes atendidas</span><span class="stat-icon">♡</span></div><strong id="reportPeople">14</strong><small>Clientes únicas no resultado</small></article></div>
+        <div class="panel"><div class="panel-heading"><div><p class="eyebrow">RESULTADOS</p><h2>Detalhamento dos atendimentos</h2></div><span class="demo-pill">DADOS ILUSTRATIVOS</span></div><div class="table-wrap"><table><thead><tr><th>DATA</th><th>CLIENTE</th><th>ATENDIMENTO</th><th>STATUS</th><th>VALOR</th></tr></thead><tbody id="reportTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-whatsapp">
+        <div class="page-heading"><div><p class="eyebrow">CARINHO QUE LEMBRA</p><h1>Central WhatsApp <span>♡</span></h1><p class="subheading">Prepare lembretes e organize a comunicação com suas clientes.</p></div><span class="demo-pill"><i></i> SIMULAÇÃO</span></div>
+        <div class="whatsapp-layout">
+          <div class="panel message-panel"><div class="panel-heading"><div><p class="eyebrow">MENSAGEM DE LEMBRETE</p><h2>Deixe do seu jeitinho</h2></div><span class="whatsapp-icon">◉</span></div>
+            <label class="field-label">Selecionar destinatários</label><div class="recipient-box"><label><input type="checkbox" id="selectAll" checked> Selecionar todas as clientes com horário futuro</label><div id="recipientList"></div></div>
+            <label class="field-label" for="messageTemplate">Mensagem personalizada</label><textarea id="messageTemplate" rows="7">Olá, {cliente}! 💗 Passando para lembrar do seu horário no Nails Apresentação:
+
+📅 Data: {data}
+⏰ Horário: {hora}
+💅 Atendimento: {servico}
+
+Será um prazer receber você! 🌷</textarea>
+            <p class="hint">Variáveis disponíveis: {cliente}, {data}, {hora} e {servico}.</p>
+            <button class="btn btn-whatsapp" id="sendMessages">◉ Simular envio em lote</button><p class="demo-warning">Esta é uma demonstração. Nenhuma mensagem real será enviada. Para disparos reais, será necessária integração com a API oficial do WhatsApp Business.</p>
+          </div>
+          <div class="panel preview-panel"><p class="eyebrow">PRÉ-VISUALIZAÇÃO</p><h2>Assim sua cliente vai receber</h2><div class="phone"><div class="phone-top"><span>‹</span><div class="phone-avatar">NA</div><div><b>Studio Nails</b><small>online</small></div><span class="phone-menu">⋮</span></div><div class="chat-bg"><div class="chat-date">HOJE</div><div class="chat-bubble" id="messagePreview"></div></div><div class="phone-input">Mensagem <span>☺　＋　➤</span></div></div><div class="send-history"><b>Histórico da demonstração</b><div id="sendHistory" class="muted">Nenhum envio simulado ainda.</div></div></div>
+        </div>
+      </section>
+      <footer class="main-footer"><span>✿ Feito com carinho para cuidar do seu negócio.</span><span>NAILS APRESENTAÇÃO · DEMONSTRAÇÃO</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="appointmentModal"><div class="modal"><button class="modal-close" data-close>×</button><p class="eyebrow">NOVO HORÁRIO</p><h2>Adicionar agendamento</h2><form id="appointmentForm"><label>Cliente<select id="appointmentClient" required></select></label><label>Tipo de atendimento<select id="appointmentService"><option>Manutenção</option><option>Aplicação</option><option>Manicure normal</option></select></label><div class="form-row"><label>Data<input type="date" id="appointmentDate" required></label><label>Horário<input type="time" id="appointmentTime" required></label></div><label>Valor (R$)<input type="number" id="appointmentValue" min="0" step="0.01" value="80" required></label><label>Observações<textarea id="appointmentNotes" rows="2" placeholder="Algum detalhe importante?"></textarea></label><button class="btn btn-primary full-width">Salvar agendamento</button></form></div></div>
+  <div class="modal-backdrop" id="clientModal"><div class="modal"><button class="modal-close" data-close>×</button><p class="eyebrow" id="clientModalEyebrow">NOVO CADASTRO</p><h2 id="clientModalTitle">Cadastrar cliente</h2><form id="clientForm"><label>Nome completo<input id="newClientName" required placeholder="Nome da cliente"></label><label>WhatsApp<input id="newClientPhone" required placeholder="(34) 99999-9999"></label><label>Data de nascimento<input type="date" id="newClientBirth"></label><button class="btn btn-primary full-width" id="clientSubmitButton">Cadastrar cliente</button></form></div></div>
+  <div class="modal-backdrop" id="serviceModal"><div class="modal"><button class="modal-close" data-close>×</button><p class="eyebrow">NOVO SERVIÇO</p><h2>Adicionar serviço</h2><form id="serviceForm"><label>Nome do serviço<input id="newServiceName" required placeholder="Ex.: Esmaltação em gel"></label><label>Preço (R$)<input type="number" id="newServicePrice" min="0" step="0.01" required placeholder="0,00"></label><label>Duração<input id="newServiceDuration" placeholder="Ex.: 1h30"></label><button class="btn btn-primary full-width">Adicionar serviço</button></form></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
